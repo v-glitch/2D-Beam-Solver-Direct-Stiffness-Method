@@ -1,0 +1,157 @@
+/* ---------- Colors (light, dark) ---------- */
+:root {
+  color-scheme: light dark;
+  --bg:       light-dark(#ffffff, #15171a);
+  --panel:    light-dark(#f4f4f1, #1f2226);
+  --ink:      light-dark(#16181b, #f1f1ec);
+  --soft:     light-dark(#5a5e64, #a9adb3);
+  --line:     light-dark(#d5d5cf, #3a3e44);
+  --sign:     #ffcb1f;                          /* header yellow */
+  --beam:     #808080;                          /* gray beam */
+  --support:  light-dark(#d2d2d2, #4a4e54);
+  --load:     light-dark(#c400c4, #ff7bff);     /* magenta */
+  --reaction: light-dark(#0a7d0a, #5fd35f);     /* green */
+  --deform:   light-dark(#1238e0, #8ba3ff);     /* blue */
+  --node:     light-dark(#d00000, #ff8080);     /* red ids */
+  --axial:    light-dark(#2b8a2b, #63cc63);
+  --shear:    light-dark(#c96a00, #ffa347);
+  --moment:   light-dark(#c81a1a, #ff7a70);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 Overpass, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; font-weight: 800; }
+h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; }
+p  { margin: 4px 0 0; }
+
+header, main, #results { padding-inline: max(16px, calc((100vw - 1240px) / 2)); }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 32px;
+  padding-block: 24px;
+  background: var(--sign);
+  color: #16181b;
+}
+header label { font-weight: 600; }
+
+/* ---------- Controls ---------- */
+select, input, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--soft);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+header select { display: block; margin-top: 4px; }
+input:disabled { opacity: 0.4; }
+textarea { resize: vertical; font: 16px/1.4 ui-monospace, Consolas, Menlo, monospace; white-space: pre; }
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--soft);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:enabled { border-color: var(--ink); }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--deform); outline-offset: 1px; }
+[aria-invalid="true"] { border: 2px solid var(--moment); }
+
+/* ---------- Input tables ---------- */
+#inputs { padding: 20px; background: var(--panel); border-radius: 6px; }
+#inputs p { color: var(--soft); font-size: 14px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.bar h2 { flex: 1; margin: 0; }
+fieldset { margin: 20px 0 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 800; font-size: 17px; }
+.row { display: grid; gap: 6px; margin-top: 6px; align-items: center; }
+.heads { align-items: end; line-height: 1.2; color: var(--soft); font-size: 14px; }
+.t-nodes .row, .t-sections .row { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr) 44px; }
+.t-elements .row  { grid-template-columns: 58px repeat(4, minmax(0, 1fr)) 44px; }
+.t-supports .row  { grid-template-columns: 76px minmax(0, 1fr) 44px; }
+.t-nodal .row     { grid-template-columns: 76px repeat(3, minmax(0, 1fr)) 44px; }
+.t-distributed .row, .t-member .row { grid-template-columns: 76px repeat(2, minmax(0, 1fr)) 44px; }
+.t-materials .row { grid-template-columns: 84px minmax(0, 1fr) 44px; }
+.extra { display: flex; gap: 6px; margin: 4px 50px 10px 82px; color: var(--soft); font-size: 14px; }
+.remove { padding: 0; border-color: transparent; background: none; color: var(--soft); font-size: 22px; line-height: 1; }
+.add { margin-top: 8px; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; }
+.check input { width: 20px; min-height: 20px; height: 20px; flex: none; }
+.error { display: block; color: var(--moment); font-size: 14px; font-weight: 600; }
+.error:not(:empty) { margin-top: 6px; }
+details { margin-top: 24px; }
+summary { min-height: 44px; font-weight: 800; font-size: 17px; cursor: pointer; }
+details textarea { margin-top: 8px; }
+
+/* ---------- Layout ---------- */
+main { display: grid; gap: 20px; padding-block: 24px; }
+#top, #plots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+#status { margin: 0; padding: 12px 16px; border-radius: 4px; background: var(--sign); color: #16181b; font-weight: 600; }
+#status:empty { display: none; }
+figure { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+figcaption { padding: 10px 14px 0; font-weight: 600; }
+figcaption span { color: var(--soft); font-weight: 400; font-size: 14px; }
+.stale { opacity: 0.35; }                       /* old results while an input is wrong */
+
+@media (min-width: 640px) {
+  #plots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 980px) {
+  main { grid-template: "form top" auto "form plots" 1fr / 400px minmax(0, 1fr); }
+  #inputs { grid-area: form; }
+  #top    { grid-area: top; }
+  #plots  { grid-area: plots; }
+}
+
+/* ---------- SVG drawing ---------- */
+svg { display: block; width: 100%; }
+svg text {
+  font: 600 13px Overpass, Arial, sans-serif;
+  paint-order: stroke;                          /* halo keeps labels readable */
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ---------- Results ---------- */
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 28px;
+  padding-block: 28px 48px;
+  background: var(--panel);
+}
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { color: var(--soft); font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+@media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px 4px; } }
+
+/* ---------- Phones: more room inside the input boxes ---------- */
+@media (max-width: 600px) {
+  #inputs { padding: 16px 12px; }
+  .t-elements select { appearance: none; text-align: center; padding: 8px 2px; }
+  .extra { margin-left: 0; }
+  .extra input { padding: 8px 6px; }
+}
