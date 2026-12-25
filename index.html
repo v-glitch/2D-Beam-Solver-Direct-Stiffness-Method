@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beam frame solver</title>
+<meta name="claude:search" content="A 2D beam and frame solver using the direct stiffness method. Fill in labeled tables of nodes, elements, supports and loads, with dropdowns, undo and MATLAB copy and paste, and see the structure, deformed shape and axial, shear and bending moment diagrams update live, with tables of displacements, reactions and internal forces. Yellow header, white drawing panels. Also a structural analysis or FEM calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>2D beam and frame solver</h1>
+    <p>Direct stiffness method. Keep units consistent, for example kN, m, kPa.</p>
+  </div>
+  <label for="example">Load an example
+    <select id="example"></select>
+  </label>
+</header>
+
+<main>
+  <!-- Structure drawing (filled in by app.js) -->
+  <section id="top" aria-label="Structure">
+    <p id="status" role="status"></p>
+    <figure class="wide">
+      <figcaption>Structure, loads and reactions</figcaption>
+      <svg id="plotStructure" role="img" aria-label="Structure with loads and reactions"></svg>
+    </figure>
+  </section>
+
+  <!-- Input tables (built by app.js) -->
+  <form id="inputs" aria-label="Model inputs">
+    <div class="bar">
+      <h2>Model</h2>
+      <button type="button" id="undo" disabled>Undo</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div id="fields"></div>
+    <details>
+      <summary>MATLAB input</summary>
+      <p>One line per MATLAB prompt, with split elements included. Copy it out, or paste your own 7 lines and load them.</p>
+      <textarea id="matlab" rows="8" spellcheck="false" autocapitalize="off" aria-label="MATLAB input"></textarea>
+      <div class="bar">
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="use">Load into tables</button>
+      </div>
+      <p id="matlabNote" role="status"></p>
+    </details>
+  </form>
+
+  <!-- Plots (filled in by app.js) -->
+  <section id="plots" aria-label="Diagrams">
+    <figure>
+      <figcaption>Deformed shape <span id="scaleNote"></span></figcaption>
+      <svg id="plotDeformed" role="img" aria-label="Deformed shape"></svg>
+    </figure>
+    <figure>
+      <figcaption>Axial force N <span>+ is tension</span></figcaption>
+      <svg id="plotN" role="img" aria-label="Axial force diagram"></svg>
+    </figure>
+    <figure>
+      <figcaption>Shear force V</figcaption>
+      <svg id="plotV" role="img" aria-label="Shear force diagram"></svg>
+    </figure>
+    <figure>
+      <figcaption>Bending moment M <span>on the tension side</span></figcaption>
+      <svg id="plotM" role="img" aria-label="Bending moment diagram"></svg>
+    </figure>
+  </section>
+
+</main>
+
+<section id="results" aria-label="Results">
+  <div>
+    <h2>Displacements</h2>
+    <div class="scroll"><table id="tableU"></table></div>
+  </div>
+  <div>
+    <h2>Reactions</h2>
+    <div class="scroll"><table id="tableR"></table></div>
+  </div>
+  <div>
+    <h2>Internal forces</h2>
+    <div class="scroll"><table id="tableF"></table></div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
